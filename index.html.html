@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal 💖</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Segoe UI', sans-serif;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    width: 100%;
+    max-width: 380px;
+    padding: 25px 20px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+}
+
+h1 {
+    font-size: 1.4rem;
+    color: #ff4d6d;
+    margin-bottom: 10px;
+}
+
+#statusText {
+    color: #ff6f91;
+    font-size: 1rem;
+    min-height: 24px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.buttons {
+    position: relative;
+    height: 90px;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+#yesBtn {
+    background: #ff4d6d;
+    color: white;
+    padding: 14px 32px;
+}
+
+#noBtn {
+    background: #aaa;
+    color: white;
+    position: absolute;
+    right: 0;
+    padding: 14px 32px;
+}
+
+/* Envelope */
+.envelope {
+    display: none;
+    margin-top: 25px;
+    cursor: pointer;
+}
+
+.envelope-box {
+    width: 180px;
+    height: 120px;
+    background: #ff4d6d;
+    margin: auto;
+    position: relative;
+    border-radius: 10px;
+}
+
+.envelope-box::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 90px solid transparent;
+    border-right: 90px solid transparent;
+    border-top: 60px solid #ff6f91;
+}
+
+.envelope-text {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #ff4d6d;
+}
+
+/* Letter */
+.letter {
+    display: none;
+    background: #fffaf0;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: openLetter 0.7s ease;
+}
+
+@keyframes openLetter {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.letter h2 {
+    color: #ff4d6d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Tanvi, Will you be my Valentine 💖</h1>
+    <div id="statusText"></div>
+
+    <div class="buttons">
+        <button id="yesBtn">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div class="envelope" id="envelope">
+        <div class="envelope-box"></div>
+        <div class="envelope-text">Tap to open 💌</div>
+    </div>
+
+    <div class="letter" id="letter">
+        <h2>Dear Tanvi 💕</h2>
+        <p>
+            Main ek saal se zyada time se tumhe pasand karta hoon.
+            Shayad tumhe idea bhi na ho,
+            par tumhari ek smile mera poora din bana deti hai.
+            <br><br>
+            Main yeh promise karta hoon ki
+            main tumhe hamesha khush rakhne ki koshish karunga
+            aur tumhare saath har situation mein khada rahunga — promise.
+            <br><br>
+            Koi pressure nahi,
+            bas ek simple sawaal dil se…
+            Will you be my Valentine? 💖
+        </p>
+    </div>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const statusText = document.getElementById("statusText");
+const envelope = document.getElementById("envelope");
+const letter = document.getElementById("letter");
+
+let noClicks = 0;
+
+noBtn.addEventListener("click", () => {
+    noClicks++;
+
+    if (noClicks === 1) {
+        statusText.innerHTML = "Think again 🤔💗";
+        noBtn.style.transform = "scale(0.8)";
+        yesBtn.style.transform = "scale(1.2)";
+    }
+    else if (noClicks === 2) {
+        statusText.innerHTML = "Are you sure? 🥺💭";
+        noBtn.style.transform = "scale(0.6)";
+        yesBtn.style.transform = "scale(1.4)";
+    }
+    else {
+        noBtn.style.display = "none";
+        statusText.innerHTML = "Only one right choice left 😌💖";
+        yesBtn.style.transform = "scale(1.7)";
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    envelope.style.display = "block";
+});
+
+envelope.addEventListener("click", () => {
+    letter.style.display = "block";
+});
+</script>
+
+</body>
+</html>
